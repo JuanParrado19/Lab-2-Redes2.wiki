@@ -1,3 +1,4 @@
-# Presentación Laboratorio #1 - Gestión de Redes
+# Presentación Laboratorio #2 - Gestión de Redes
 
 ## Procedimiento
+
