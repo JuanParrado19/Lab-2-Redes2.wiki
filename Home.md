@@ -43,6 +43,9 @@ Lo hace alguien, yo no quiero att: Gabbo
 
 Para permitir la traducción entre el IPV6 e IPV4 en la parte de internet de ISP, se realizo mediante el protocolo de "Tunneling", esta técnica empaqueta los paquetes enviados en IPV6 en IPV4 y los permite ir por medio de la red en IPV4, este proceso fue implementado en los routers de IPS_BOG e ISP_ESP, ya que estos routers son los encargados de tener ambas configuraciones entre IPV6 e IPV4, además de esto se necesitaron de rutas predeterminadas, donde si un paquete tenia como destino una red, por ejemplo, de Madrid, saliendo desde Bogotá, se enviara obligatoriamente por el túnel, permitiendo así que se utilizara el túnel y la comunicación entre ambas intranet por medio de IPV4.
 El motivo por el cual se utilizo "Tunneling" fue por su capacidad de transportar el paquete por medio de la red IPV4 de una forma mas controlada, ya que se puede restringir como se realiza el PDU para el transporte entre la red IPV4.
+
+También, dentro de cada túnel se aplico el protocolo de enrutamiento que se utilizaba con su enlace de router borde. En la red de Bogotá, se utilizo OSPF, y en Madrid se utilizo EIGRP.
+
 Se adjunta pruebas de la configuración de los túneles en los routers ya mencionados y sus rutas predeterminadas.
 
 Router ISP_BOG:
