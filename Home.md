@@ -111,8 +111,40 @@ bb
 
 ### 3.
 
-ff
+La forma en la que los routers deciden por donde enviar los paquetes atreves de las redes de ISP, es por sus diferentes costos, según su distancia administrativa, en el caso de ISP_BOG, se presenta su tabla de enrutamiento de IPV4:
 
+![image](https://user-images.githubusercontent.com/63116950/229656170-5493b947-8cef-43ca-b988-49a992960be7.png)
+
+Como prioridad en este protocolo de IPV4, tiene las rutas directamente conectadas a sus interfaces, las cuales son 2, estas interfaces conectadas dan creación a las "rutas" locales, donde el router conoce tanto la dirección que esta configurada en su interface, como con que dirección esta conectada.
+
+Como siguiente camino que puede escoger en la dirección configurada gracias a EIGRP y redistribución, algunas de estas redes aprendidas no están directamente conectadas a el, sin embargo le sirven para llegar y encontrar otros routers dentro de la red ISP, como lo puede ser el router de ISP_ESP.
+
+Finalmente, la ultima ruta que podria tomar el router según la distancia administrativa seria el OSPF, el cual, e igual que el caso anterior se aprendió por medio de redistribución.
+
+ISP_ESP:
+
+![image](https://user-images.githubusercontent.com/63116950/229658059-f40f10a5-8ff1-4534-b239-3befbcab9349.png)
+
+A este router en su tabla de direccionamiento IPV4 le pasa algo similar al de Bogotá, ya que tiene como prioridad las rutas conectadas directamente a el.
+
+Sin embargo, y gracias a los protocolos de EIGRP, OSPF y redistribución, puede conocer mas rutas, mas allá de su primer salto, y puede enviar la información por toda la red ISP.
+
+Esto si, en el tema de distancia administrativa sigue igual al router de Bogotá. Como prioridad tiene las rutas directamente conectadas, después las redes aprendidas por EIGRP, y finalmente las redes conocidas por medio de OSPF.
+
+Para IPV6 en el router ISP_BOG, esta es su tabla de direccionamiento:
+
+![image](https://user-images.githubusercontent.com/63116950/229659318-766069e6-4bcb-4a76-8f2a-1f8e2c21ab55.png)
+
+De igual manera en estas tablas de direccionamiento podemos observar que se encuentra la presencia de las rutas directamente conectadas, las cuales corresponden a el router R1_BOG, y el túnel 0.
+
+Además, y a diferencia de las rutas de IPV4, se encuentran las rutas estáticas, denotadas por una (S), estas rutas fueron aquellas que se configuraron para enviar los paquetes destinados a la intranet de ESP por el túnel 0, para así poder tener comunicación, como se había mencionado anteriormente.
+
+Y en el caso de este router, aparte de las mencionadas, solo hay rutas aprendidas por medio de OSPF, lo cual según la métrica administrativa lo pone como las siguientes rutas a utilizar.
+
+Se presenta el router ISP_ESP
+![image](https://user-images.githubusercontent.com/63116950/229661528-81d39077-0a57-4eea-8345-53da13ea8733.png)
+
+Para este router, sucede algo muy similar al router de ISP_BOG, donde las rutas directamente conectadas y las rutas estáticas cumplen la misma función. La única diferencia esta en el protocolo configurado en este router, el cual no es OSPF, sino EIGRP, el cual también le permite al router conocer las otras rutas en su correspondiente intranet de ESP. 
 ### 4.
 
 ggg
