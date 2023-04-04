@@ -62,7 +62,30 @@ Router ISP_ESP:
 
 ### 7.
 
-aaa
+Como servicio adicional se necesito utilizar unas rutas estáticas entre el router de Bogotá e ISP_BOG, esto con la funcionalidad de que aquellos mensajes que no sabia a donde enrutar el router, los enviara a esa ruta predeterminada, siguiendo ese proceso, en el ISP_BOG se configuro una ruta según a la red que se dirigía el mensaje, esta ruta estaba destinada a la dirección del túnel en ISP_ESP y abarcaba ambas subredes en IPV6 que cubren las direcciones configuradas en la intranet de España. 
+
+De igual manera en la zona de intranet España se configuraron las rutas estáticas y predeterminadas de regreso a la intranet de Bogota.
+
+Se adjunta pruebas de la configuración realizada.
+
+R1_BOG:
+
+![image](https://user-images.githubusercontent.com/63116950/229654503-0b427c89-71dd-4430-9b43-de61a68d348f.png)
+
+ISP_BOG:
+
+![image](https://user-images.githubusercontent.com/63116950/229654638-5069d054-cc40-4676-843b-5ab34c066bcf.png)
+
+Y en los routers de España, para poder así completar la ruta.
+
+R1_ESP:
+
+![image](https://user-images.githubusercontent.com/63116950/229654760-119c106c-09dd-4417-8e76-3da1700dde59.png)
+
+ISP_ESP:
+
+![image](https://user-images.githubusercontent.com/63116950/229654894-e572175d-1090-4332-89b2-69f50b8c00e2.png)
+
 
 ### 8.
 
