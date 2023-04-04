@@ -99,7 +99,7 @@ ddd
 
 ggg
 
-## RESULTADOS Y ANÁLISIS
+## Resultados y Análisis 
 
 ### 1.
 
