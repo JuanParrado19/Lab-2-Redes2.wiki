@@ -148,3 +148,7 @@ Para este router, sucede algo muy similar al router de ISP_BOG, donde las rutas 
 ### 4.
 
 ggg
+
+## Conclusiones
+
+aa
