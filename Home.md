@@ -31,13 +31,82 @@ Como se observa en la imagen, se creo un pool dentro del router de Bogota, que l
 
 Este mismo protocolo se siguió en el router de Madrid.
 
-### 4.
+### 4. Access Control List (ACL)
 
-Lo hace alguien, yo no quiero att: Gabbo
+Para la topología presentada podíamos usar de varios opciones de filtros de paquetes:
+* Prefix-List: filtra a partir de una lista de prefijos basándose en un dirección de origen o destino.
+* Route-Map: Permite filtrar flexiblemente para diferentes políticas de enrutamiento, las acciones mas destacadas son incluir permitir o denegar el tráfico, modificar rutas y establecer métricas de enrutamiento.
+* Firewall: Un firewall es una herramienta de seguridad que se utiliza para proteger una red IPv6 al permitir o bloquear el tráfico en función de reglas predefinidas.
 
-### 5.
+Y claramente las ACL para IPv6, que fue la seleccionada, ya que las anteriores mencionadas no cuentan con filtro por puerto, solamente route-map, pero esta es común para las políticas de enrutamiento. Además ya tenemos conocimientos previos de ACL, por lo que revisamos cuales son los cambio para hacer ACLs, pero en IPv6 donde cambiaba un poco el uso de los comando y las direcciones, pero en esencia funcionan muy parecido, por esto nos quedamos con este.
+Diferencias que encontramos fue la aplicación, fue como se le asigna a cada interfaz, ya que no usamos del comando ‘access-group’ si no que usamos de ‘traffic-filter’ claramente este tiene antes un “prefijo” de ‘ipv6’ como en casi todos los comandos de esta versión. Además que requeríamos darle un nombre, a diferencia de IPv4 en donde al declararlo con nombre, requeríamos especificar si este iba a ser estándar o únicos, en este caso no requerimos específicas, se intuye que todos por defecto son extendidos por las funcionalidades que usamos de este. 
+Al filtrar por protocolo HTTPs y el HTTP usamos el puerto por el que se accede a estos, en el caso del puerto 80, se usa HTTP, mientras que HTTPs el 443. 
+Para la ubicación de los filtros los pusimos en los routers de cada país (R1_BOG, R1_ESP), tienen un vector para indicar si son de salida o de entrada en este caso los dos son de salida, además de la interfaz donde se ubica. 
+Podemos observar esto en la siguiente figura: 
 
-Lo hace alguien, yo no quiero att: Gabbo
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229961300-4fd158bd-9af4-4b2a-bc21-b4537c78ff91.png">
+
+Para el R1 requerimos que solo unos paquetes de Ingeniería no lleguen al router si son por el puerto 80, por lo que se configura de la siguiente forma.
+`ipv6 access-list ING_HTTP`
+
+`ipv6 access-list ING_HTTP`
+
+`deny tcp 2001:1200:A5:1::/64 any eq 80`
+
+`permit ipv6 any any`
+
+Se define el access-list con un nombre que sea sencillo de recordar, luego dentro de este configuramos inicialmente las limitaciones, ya que el orden en ACL es vital, se lee de arriba abajo, si permitimos primero todo el tráfico él nunca va a pasar de esta instrucción. En este se deniega por TCP (más adelante el puerto) y se pone el prefijo de de la subred en ipv6 con su respectiva longitud de prefijo, finalmente si se deniega a cualquier puerto igual al 80.
+Finalmente se asigna a la interfaz fa0/0 se llama al ACL mediante el comando traffic-filter y se define que es de salida del router. 
+
+`int fa0/0`
+
+`ipv6 traffic-filter ING_HTTP out`
+
+Repetimos este proceso para el R2_ESP Se deniega el acceso al mismo server por puerto 80 a los hosts de Tesorería, luego se bloquea el acceso de Vicepresidencia a todo el server, por lo que se bloquea toda la ipv6, no un puerto de ella, además se bloquea la ipv6 completa del server, no un prefijo. Luego los restantes pueden tener acceso.
+
+`ipv6 access-list FILTRO_ESP`
+
+`deny tcp 2001:1200:B5:1::/64 any eq www`
+
+`deny ipv6 2001:1200:B5:2::/64 host 2001:1200:C5::2`
+
+`permit ipv6 any any`
+
+Por ultimo se asigna esta ACL al puerto se0/0/0 de salida.
+
+`int se0/0/0`
+
+`ipv6 traffic-filter FILTRO_ESP out`
+
+
+### 5. Protocolos
+
+Para esta topología usamos de dos protocolos de enrutamiento distintos, uno para España y otro para Bogotá, según indicaciones del profesor. Para Bogotá fue OSPF usando la siguiente configuración:
+
+<img width="405" alt="image" src="https://user-images.githubusercontent.com/88839008/229963140-e74d6c94-b287-424e-b40c-1e9b922a4339.png">
+
+En cada una de las interfaces y subinterfaces se le asigna el OSPF de área 55. A este router se le asigna una ruta estática hacia el ISP, en caso en el que no sepa a donde enviar los paquetes puede que su ruta este en el otro nodo del ISP.
+
+El Router de España que va por EIGRP, se configura de una forma similar y se asigna a cada una de las subinterfaces, también se asigna ruta estática.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962389-42219bab-b425-4eeb-9d80-d766427ae9bd.png">
+
+ISP_ES:
+En este configuramos dos veces el protocolo, EIGRP ya que debe funcionar para IPv4 y Ipv6, además de que se debe configurar un protocolo de OSPF, el cual va a ser redistribuido en las rutas de EIRGRP, esto con el fin de que se conozcan todas las rutas en todos los routers dentro de la red. Todas las interfaces Fast Ethernet, funcionan con IPv4 por lo que no se requiere referencias el protocolo por interfaz, si no que en los Seriales estos funcionan con IPv6 por lo que si se referencia los protocolos. De la misma forma funcionan cada uno de los routers, redistribuyendo sus rutas con sus respectivas direcciones.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962508-fdf9528b-33d3-4510-9a1e-ad97ba051eab.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962521-ad733859-1e60-47d0-af40-a4c5f2392491.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962734-94fac2de-cf6a-4bdc-8937-e7a27f7f9261.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962761-626ac80d-12ce-45f4-acda-9911ee756271.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229962923-eee0cf5c-37ff-48cd-acff-9878de741d00.png">
+
+
+
+
 
 ### 6. 
 
@@ -145,10 +214,55 @@ Se presenta el router ISP_ESP
 ![image](https://user-images.githubusercontent.com/63116950/229661528-81d39077-0a57-4eea-8345-53da13ea8733.png)
 
 Para este router, sucede algo muy similar al router de ISP_BOG, donde las rutas directamente conectadas y las rutas estáticas cumplen la misma función. La única diferencia esta en el protocolo configurado en este router, el cual no es OSPF, sino EIGRP, el cual también le permite al router conocer las otras rutas en su correspondiente intranet de ESP. 
-### 4.
 
-ggg
+### 4. Análisis bidireccional
+
+Para el flujo bidireccional nos apoyamos de DPU complejos, en estos podíamos hacer un DPU hacia HTTP, o HTTPS dándonoslo la posibilidad de usar el modo simulación con DPUs en IPV6 con los puertos específicos, para esto debíamos especificar la dirección del servidor y la dirección del PC 1 o 2. 
+
+### PC 2 ~ Puerto 80 (HTTP)
+
+<img width="141" alt="image" src="https://user-images.githubusercontent.com/88839008/229963994-83e18945-bbd5-4150-ab37-8c2d5773702d.png">
+
+Podemos ver como los paquetes viajan satisfactoriamente al R1, continúan al Switch para finalmente llegar al server, de acá salen devuelta al PC, dándole acceso a la Pagina web. Ya que se hicieron “pings” a la dirección IPV6, no vemos ninguna interacción con el DNS.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964024-4abb5c6b-59df-44c8-88e3-d04a1499cade.png">
+
+<img width="89" alt="image" src="https://user-images.githubusercontent.com/88839008/229964033-e5d974f8-cfa6-45d7-addb-0869650ab1d8.png">
+
+### PC 2 ~ Puerto 443 (HTTPS)
+
+Vemos el mismo funcionamiento por HTTPS, ya que el PC2 hace parte de la VLAN Tecnología, donde tiene acceso por cualquiera de los puertos, por lo que el 443 también funciona. 
+
+<img width="169" alt="image" src="https://user-images.githubusercontent.com/88839008/229964186-495b557c-7eab-49c7-8b6c-e179be3eb715.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964265-068b4a92-9da7-4cc2-9d6f-a91769c31978.png">
+
+### PC 5 ~ Puerto 80 (HTTP)
+
+<img width="212" alt="image" src="https://user-images.githubusercontent.com/88839008/229964370-1496da11-d1b9-4d18-9d3a-7f330a73cc15.png">
+
+Creamos un PDU con las misma bases del anterior solo que desde el PC5, por lo que su dirección IPv6 cambia.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964395-062a472e-466c-4e2d-9a57-a25fa0d08012.png">
+
+En este caso vemos que el paquete llega al Router de España, con intenciones de salir, pero la dirección del PC5 hace parte de la subred Tesoreria, por lo que esta no tiene acceso al servidor web por el puerto 80, solo por el puerto 443.
+
+<img width="104" alt="image" src="https://user-images.githubusercontent.com/88839008/229964424-f2f2e205-08dc-43b8-8a58-c7d7a81b1fe2.png">
+
+### PC 5 ~ Puerto 443 (HTTPS)
+
+<img width="185" alt="image" src="https://user-images.githubusercontent.com/88839008/229964467-7cb7a5c2-19cb-4f91-bd1b-a3b8486d5c25.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964480-ac73db74-b53a-402f-8492-4875c3b3ff9b.png">
+
+Podemos ver el DPU para este caso, y vemos como este ha sido el que ha generado más tráfico, ya que el paquete sale, llega al R1_ESP, donde este le permite seguir a ISP, en recuadro morado todo eso lo que ocurre detrás de ISP mediante IPv4 acá el proceso funciona por tunneling, ya que usa las dos versiones de IP al mismo tiempo, además dentro debe estar funcionando por protocolos de enrutamiento como EIGRP y OSPF redistribuidos, ya que toma el camino de Florida se intuye que es EIGRP, sale de ISP para llegar al router de Bogotá y finalmente al server, ahora repite todo el proceso devuelta, y llega al PC5 sin ninguna complicación.
+
+<img width="83" alt="image" src="https://user-images.githubusercontent.com/88839008/229964500-9674bf6f-ca94-45f5-858c-8861a0d52dbb.png">
+
+
+
+
+
 
 ## Conclusiones
 
-aa
