@@ -180,7 +180,20 @@ En la imagen podemos ver un ping desde el PC 7 hasta el PC 6 comprobando la cone
 
 ![image](https://user-images.githubusercontent.com/99045699/230118000-c870ad6a-5986-4dd9-bb06-a65e50eac498.png)
 
-Ahora para la conexion de las dos intranets.
+Ahora para la conexion de las dos intranets se crea un pdu complejo con la ip de salida del PC 2 y destino PC 6
+
+![image](https://user-images.githubusercontent.com/99045699/230124408-1a87500e-b5f0-4e80-baf8-780b4effa869.png)
+
+
+![image](https://user-images.githubusercontent.com/99045699/230124729-61b1ada1-b4a7-43ef-a258-688d4589d051.png)
+
+Conexión del PC4 de la intranet BOG con el servidor web. 
+
+![image](https://user-images.githubusercontent.com/99045699/230125153-cc9ea5fd-1e7b-428e-ac8c-960b02a63d79.png)
+
+conexión del PC5 de la intranet MAD con el servidor web. 
+
+![image](https://user-images.githubusercontent.com/99045699/230127140-bd6dabf7-8285-4660-a9e4-afdf06bd194c.png)
 
 
 ### 10.
