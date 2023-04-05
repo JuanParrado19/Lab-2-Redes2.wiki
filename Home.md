@@ -172,7 +172,16 @@ Además de los protocolos de enrutamiento en ipv4 tambien tenemos protocolos de 
 
 ### 9.
 
-ddd
+En la siguiente imagen tenemos un ping desde el PC 1 hasta el PC 3 comprobando la conexion dentro de la intranet Bog. 
+
+![image](https://user-images.githubusercontent.com/99045699/230116813-4cc8a702-619e-459c-9059-224a8239e702.png)
+
+En la imagen podemos ver un ping desde el PC 7 hasta el PC 6 comprobando la conexion dentro de la intranet de MAD
+
+![image](https://user-images.githubusercontent.com/99045699/230118000-c870ad6a-5986-4dd9-bb06-a65e50eac498.png)
+
+Ahora para la conexion de las dos intranets.
+
 
 ### 10.
 
