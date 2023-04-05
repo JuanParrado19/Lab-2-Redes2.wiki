@@ -158,7 +158,17 @@ ISP_ESP:
 
 ### 8.
 
-bbbb
+Para poder ver que las configuraciones de los servicios de enrutamiento en ipv4 están correctamente configuradas se ingresa el comando en los routers de - show ip protocols el cual nos muestra los protocolos de ospf y eigrp configurados.
+
+![image](https://user-images.githubusercontent.com/99045699/230111066-ea86d0be-eb4e-45ba-a16b-ead5ce90b372.png)
+
+![image](https://user-images.githubusercontent.com/99045699/230111476-4baf5034-ade5-43bb-90b9-4a562a769d80.png)
+
+Además de los protocolos de enrutamiento en ipv4 tambien tenemos protocolos de enrutamiento en ipv6 y el servicio de tunneling. para comprobar que estos servicios quedaron configurados dentro del router ingresamos el comando -show running-config.
+
+![image](https://user-images.githubusercontent.com/99045699/230112569-d4fb1787-adcc-409b-a16c-d38df0529741.png)
+![image](https://user-images.githubusercontent.com/99045699/230112743-58a881a5-fc2e-4bc2-9626-18338177fc42.png)
+
 
 ### 9.
 
