@@ -198,7 +198,7 @@ conexión del PC5 de la intranet MAD con el servidor web.
 
 ### 10.
 
-ggg
+El archivo txt se encuentra adjunto en la tarea de teams
 
 ## Resultados y Análisis 
 
@@ -208,7 +208,7 @@ Como se observo y se leyó, todo el procedimiento requerido fue desarrollado.
 
 ### 2.
 
-bb
+Para los servicios de enrutamiento necesarios para el funcionamiento de la red empresarial, se configuraron El OSPFv2, OSPFv3, EIGRP ipv4 y EIGRP ipv6. Estos servicios se configuran a partir de las interfaces de los demás routers y de la subred a la cual estén asignados los puertos seriales de estos routers, y funcionan para poder enrutar los paquetes entrantes y salientes de las intranet o los servicios de la zona DMZ. Podemos ver también que hay un protocolo de Tunneling el cual se configura en los router border para poder tener una conexión entre ipv4 e ipv6. También tenemos una ACL la cual nos permite controlar el trafico que entra a la intranet. Por ultimo el servicio adicional que implementamos de las rutas estáticas para el correcto funcionamiento de los paquetes los cuales no tenían una ruta por donde ir y fueran correctamente direccionados. 
 
 ### 3.
 
