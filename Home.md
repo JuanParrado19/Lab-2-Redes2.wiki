@@ -266,3 +266,9 @@ Podemos ver el DPU para este caso, y vemos como este ha sido el que ha generado 
 
 ## Conclusiones
 
+Nos pareció vital el funcionamiento de las rutas prestablecidas y estáticas para el funcionamiento de este laboratorio, ya que sin ellas, no se hubiera podido terminar de forma satisfactoria el desarrollo de este, ya que no había una forma de conectar las intranets, y mediante a las rutas ya mencionadas se logro establecer conexión. 
+También concluimos como el proceso de redistribución de protocolos de enrutamiento es esencial para el desarrollo de un laboratorio de redes eficiente y efectivo. Ya que permite que los routers de ISP, sin importar que protocolo estén usando, conozcan todas las rutas de su zona de ISP, y haya un enrutamiento efectivo en la zona.
+
+Y finalmente hablamos de la importancia de Tunneling, el cual permite, como ya se ha mencionado, la traducción y el envió de paquetes entre 2 diferentes redes en IPV6 por una zona de dispositivos de red que solo trabaja en IVP4. Sin este proceso, el laboratorio no hubiera podido funcionar, ya que sin conexión entre las intranet, o el intranet de España con DMZ, no habría conectividad completa entre la red total.
+
+Concluimos que estos son los protocolos mas importantes para el desarrollo del laboratorio.
