@@ -259,7 +259,9 @@ Podemos ver el DPU para este caso, y vemos como este ha sido el que ha generado 
 
 <img width="83" alt="image" src="https://user-images.githubusercontent.com/88839008/229964500-9674bf6f-ca94-45f5-858c-8861a0d52dbb.png">
 
+## Retos presentados durante el desarrollo
 
+Como retos principales vividos durante el desarrollo del proyecto, podemos mencionar unos errores de asignación de direcciones en IPV4, en la zona de ISP, y también, un error, del cual aun se desconocen las causas, donde el R1_BOG, dejo de comunicarse con el ISP_BOG, sin motivo aparente, siendo la única solución, el iniciar la topología y la configuración desde cero.
 
 
 
